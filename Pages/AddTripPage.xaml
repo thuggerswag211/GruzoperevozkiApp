@@ -1,0 +1,127 @@
+<Page x:Class="GruzBormash.Pages.AddTripPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#FAFAFA" Title="Рейс">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="24" MaxWidth="680">
+
+        <DockPanel Margin="0,0,0,20">
+            <Button Content="← Назад" Style="{StaticResource BtnGray}"
+                    VerticalAlignment="Center" Margin="0,0,14,0" Click="BtnBack_Click"/>
+            <TextBlock x:Name="TitleText" FontSize="20" FontWeight="Bold"
+                       Foreground="#1A237E" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1"
+                CornerRadius="3" Padding="24">
+            <StackPanel>
+
+                <!-- Номер + заявка -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="№ Рейса *" Style="{StaticResource FormLabel}"/>
+                        <TextBox x:Name="NumBox"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Заявка *" Style="{StaticResource FormLabel}"/>
+                        <ComboBox x:Name="ReqCombo" DisplayMemberPath="RequestNumber"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- ТС + водитель -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Транспортное средство *" Style="{StaticResource FormLabel}"/>
+                        <ComboBox x:Name="VehicleCombo" DisplayMemberPath="RegNumber"
+                                  SelectionChanged="VehicleCombo_Changed"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Водитель *" Style="{StaticResource FormLabel}"/>
+                        <ComboBox x:Name="DriverCombo" DisplayMemberPath="FullName"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Инфо о ТС -->
+                <Border x:Name="VehicleInfo" Background="#F5F5F5" CornerRadius="3"
+                        Padding="12,8" Margin="0,0,0,12" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="VehicleInfoText" FontSize="12" Foreground="#616161"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Даты -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/><ColumnDefinition Width="12"/>
+                        <ColumnDefinition/><ColumnDefinition Width="12"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Дата выезда *" Style="{StaticResource FormLabel}"/>
+                        <DatePicker x:Name="DepDatePicker"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Дата возврата" Style="{StaticResource FormLabel}"/>
+                        <DatePicker x:Name="ArrDatePicker"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Статус" Style="{StaticResource FormLabel}"/>
+                        <ComboBox x:Name="StatusCombo">
+                            <ComboBoxItem Content="Запланирован" IsSelected="True"/>
+                            <ComboBoxItem Content="В пути"/>
+                            <ComboBoxItem Content="Завершён"/>
+                            <ComboBoxItem Content="Отменён"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Расстояние + топливо + стоимость -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/><ColumnDefinition Width="12"/>
+                        <ColumnDefinition/><ColumnDefinition Width="12"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Факт. расстояние, км" Style="{StaticResource FormLabel}"/>
+                        <TextBox x:Name="DistBox" TextChanged="Calc_Changed"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Факт. топливо, л" Style="{StaticResource FormLabel}"/>
+                        <TextBox x:Name="FuelBox"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Стоимость рейса, руб." Style="{StaticResource FormLabel}"/>
+                        <TextBox x:Name="CostBox"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Расчётное топливо подсказка -->
+                <TextBlock x:Name="FuelCalcHint" FontSize="11" Foreground="#9E9E9E"
+                           Margin="0,0,0,12" Visibility="Collapsed"/>
+
+                <!-- Примечание -->
+                <TextBlock Text="Примечание" Style="{StaticResource FormLabel}"/>
+                <TextBox x:Name="NotesBox" Height="55" TextWrapping="Wrap"
+                         AcceptsReturn="True" Margin="0,0,0,20"/>
+
+                <TextBlock x:Name="ErrText" Foreground="#C62828" FontSize="12"
+                           Visibility="Collapsed" Margin="0,0,0,10" TextWrapping="Wrap"/>
+
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Сохранить" Style="{StaticResource BtnPrimary}"
+                            Margin="0,0,10,0" Click="BtnSave_Click"/>
+                    <Button Content="Отмена" Style="{StaticResource BtnGray}"
+                            Click="BtnBack_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,94 @@
+<Page x:Class="GruzBormash.Pages.UsersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#FAFAFA" Title="Пользователи">
+    <DockPanel Margin="24,20">
+
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <TextBlock Text="Пользователи" Style="{StaticResource PageTitle}"
+                       VerticalAlignment="Center"/>
+            <Button Content="+ Добавить" Style="{StaticResource BtnPrimary}"
+                    HorizontalAlignment="Right" Click="BtnAdd_Click"/>
+        </DockPanel>
+
+        <!-- Таблица -->
+        <Border DockPanel.Dock="Top" Background="White" BorderBrush="#E0E0E0" BorderThickness="1"
+                CornerRadius="3" Margin="0,0,0,12">
+            <DataGrid x:Name="Grid" MouseDoubleClick="Grid_DoubleClick">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                        <Setter Property="Background"
+                                Value="{Binding IsActive, Converter={StaticResource ActiveToBg}}"/>
+                        <Setter Property="Foreground"
+                                Value="{Binding IsActive, Converter={StaticResource ActiveToFg}}"/>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ФИО"     Binding="{Binding FullName}" Width="220"/>
+                    <DataGridTextColumn Header="Логин"   Binding="{Binding Login}"    Width="130"/>
+                    <DataGridTextColumn Header="Роль"    Binding="{Binding Role, Converter={StaticResource RoleToText}}" Width="130"/>
+                    <DataGridTextColumn Header="Создан"  Binding="{Binding CreatedAt, StringFormat=dd.MM.yyyy}" Width="110"/>
+                    <DataGridTemplateColumn Header="Статус" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding IsActive, Converter={StaticResource ActiveToToggle}}"
+                                           FontSize="12" VerticalAlignment="Center" Margin="4,0"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Форма добавить/редактировать -->
+        <Border x:Name="EditPanel" DockPanel.Dock="Bottom" Background="White"
+                BorderBrush="#E0E0E0" BorderThickness="1"
+                CornerRadius="3" Padding="20,16" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock x:Name="EditTitle" FontSize="14" FontWeight="SemiBold"
+                           Foreground="#1A237E" Margin="0,0,0,14"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/><ColumnDefinition Width="12"/>
+                        <ColumnDefinition/><ColumnDefinition Width="12"/>
+                        <ColumnDefinition/><ColumnDefinition Width="12"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="ФИО *" Style="{StaticResource FormLabel}"/>
+                        <TextBox x:Name="FullNameBox"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Логин *" Style="{StaticResource FormLabel}"/>
+                        <TextBox x:Name="LoginBox"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Пароль (оставьте пустым — без изменений)" Style="{StaticResource FormLabel}"/>
+                        <PasswordBox x:Name="PwdBox" FontSize="13" Padding="8,5"
+                                     BorderBrush="#E0E0E0" BorderThickness="1"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="6">
+                        <TextBlock Text="Роль *" Style="{StaticResource FormLabel}"/>
+                        <ComboBox x:Name="RoleCombo">
+                            <ComboBoxItem Content="Диспетчер"/>
+                            <ComboBoxItem Content="Логист"/>
+                            <ComboBoxItem Content="Администратор"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+                <TextBlock x:Name="ErrText" Foreground="#C62828" FontSize="12"
+                           Visibility="Collapsed" Margin="0,8,0,6" TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                    <Button Content="Сохранить" Style="{StaticResource BtnPrimary}"
+                            Margin="0,0,10,0" Click="BtnSave_Click"/>
+                    <Button Content="Закрыть" Style="{StaticResource BtnGray}"
+                            Margin="0,0,10,0" Click="BtnClose_Click"/>
+                    <Button x:Name="BtnToggle" Content="Заблокировать"
+                            Style="{StaticResource BtnDanger}"
+                            Visibility="Collapsed" Click="BtnToggle_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+    </DockPanel>
+</Page>

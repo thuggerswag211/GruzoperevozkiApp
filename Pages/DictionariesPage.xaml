@@ -1,0 +1,148 @@
+<Page x:Class="GruzBormash.Pages.DictionariesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#FAFAFA" Title="Справочники">
+    <DockPanel Margin="24,20">
+
+        <TextBlock DockPanel.Dock="Top" Text="Справочники"
+                   Style="{StaticResource PageTitle}" Margin="0,0,0,16"/>
+
+        <TabControl DockPanel.Dock="Top" Background="White"
+                    BorderBrush="#E0E0E0" BorderThickness="1">
+
+            <!-- ── Транспортные средства ── -->
+            <TabItem Header="Транспортные средства">
+                <DockPanel Margin="14">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="VehicleSearch" Width="200" Margin="0,0,10,0"
+                                 TextChanged="VehicleSearch_Changed"/>
+                        <Button Content="+ Добавить ТС" Style="{StaticResource BtnPrimary}"
+                                Padding="12,6" Click="BtnAddVehicle_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="VehicleGrid" MaxHeight="260"
+                              MouseDoubleClick="VehicleGrid_DoubleClick">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                                <Setter Property="Background"
+                                        Value="{Binding IsActive, Converter={StaticResource ActiveToBg}}"/>
+                                <Setter Property="Foreground"
+                                        Value="{Binding IsActive, Converter={StaticResource ActiveToFg}}"/>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Рег. номер"       Binding="{Binding RegNumber}"    Width="110"/>
+                            <DataGridTextColumn Header="Марка/модель"     Binding="{Binding Brand}"        Width="160"/>
+                            <DataGridTextColumn Header="Тип"              Binding="{Binding VehicleType}"  Width="110"/>
+                            <DataGridTextColumn Header="Грузоподъёмность, т" Binding="{Binding LoadCapacity, StringFormat=N2}" Width="130"/>
+                            <DataGridTextColumn Header="Норма топлива, л/100км" Binding="{Binding FuelNorm, StringFormat=N2}" Width="150"/>
+                            <DataGridTextColumn Header="Примечание"       Binding="{Binding Notes}"        Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- ── Водители ── -->
+            <TabItem Header="Водители">
+                <DockPanel Margin="14">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="DriverSearch" Width="200" Margin="0,0,10,0"
+                                 TextChanged="DriverSearch_Changed"/>
+                        <Button Content="+ Добавить водителя" Style="{StaticResource BtnPrimary}"
+                                Padding="12,6" Click="BtnAddDriver_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="DriverGrid" MaxHeight="260"
+                              MouseDoubleClick="DriverGrid_DoubleClick">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                                <Setter Property="Background"
+                                        Value="{Binding IsActive, Converter={StaticResource ActiveToBg}}"/>
+                                <Setter Property="Foreground"
+                                        Value="{Binding IsActive, Converter={StaticResource ActiveToFg}}"/>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ФИО"           Binding="{Binding FullName}"   Width="200"/>
+                            <DataGridTextColumn Header="№ ВУ"          Binding="{Binding LicenseNum}" Width="130"/>
+                            <DataGridTextColumn Header="Телефон"       Binding="{Binding Phone}"      Width="130"/>
+                            <DataGridTextColumn Header="Дата приёма"   Binding="{Binding HiredDate, StringFormat=dd.MM.yyyy}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- ── Контрагенты ── -->
+            <TabItem Header="Контрагенты">
+                <DockPanel Margin="14">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="CpSearch" Width="200" Margin="0,0,10,0"
+                                 TextChanged="CpSearch_Changed"/>
+                        <Button Content="+ Добавить контрагента" Style="{StaticResource BtnPrimary}"
+                                Padding="12,6" Click="BtnAddCp_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="CpGrid" MaxHeight="260"
+                              MouseDoubleClick="CpGrid_DoubleClick">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                                <Setter Property="Background"
+                                        Value="{Binding IsActive, Converter={StaticResource ActiveToBg}}"/>
+                                <Setter Property="Foreground"
+                                        Value="{Binding IsActive, Converter={StaticResource ActiveToFg}}"/>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Наименование"   Binding="{Binding Name}"    Width="220"/>
+                            <DataGridTextColumn Header="ИНН"            Binding="{Binding INN}"     Width="120"/>
+                            <DataGridTextColumn Header="Телефон"        Binding="{Binding Phone}"   Width="130"/>
+                            <DataGridTextColumn Header="Контакт"        Binding="{Binding Contact}" Width="160"/>
+                            <DataGridTextColumn Header="Адрес"          Binding="{Binding Address}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- ── Номенклатура грузов ── -->
+            <TabItem Header="Номенклатура грузов">
+                <DockPanel Margin="14">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="+ Добавить" Style="{StaticResource BtnPrimary}"
+                                Padding="12,6" Click="BtnAddCargo_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="CargoGrid" MaxHeight="260"
+                              MouseDoubleClick="CargoGrid_DoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Наименование"  Binding="{Binding Name}"  Width="250"/>
+                            <DataGridTextColumn Header="Ед. изм."      Binding="{Binding Unit}"  Width="100"/>
+                            <DataGridTextColumn Header="Примечание"    Binding="{Binding Notes}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- Форма редактирования (появляется внизу) -->
+        <Border x:Name="EditPanel" DockPanel.Dock="Bottom" Background="White"
+                BorderBrush="#E0E0E0" BorderThickness="1"
+                CornerRadius="3" Padding="20,16" Margin="0,12,0,0"
+                Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock x:Name="EditTitle" FontSize="14" FontWeight="SemiBold"
+                           Foreground="#1A237E" Margin="0,0,0,14"/>
+                <!-- Динамическая форма — заполняется из code-behind -->
+                <StackPanel x:Name="EditFields" Orientation="Vertical"/>
+                <TextBlock x:Name="EditErr" Foreground="#C62828" FontSize="12"
+                           Visibility="Collapsed" Margin="0,6,0,8" TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button Content="Сохранить" Style="{StaticResource BtnPrimary}"
+                            Margin="0,0,10,0" Click="BtnEditSave_Click"/>
+                    <Button Content="Закрыть" Style="{StaticResource BtnGray}"
+                            Margin="0,0,10,0" Click="BtnEditClose_Click"/>
+                    <Button x:Name="BtnToggleActive" Content="Заблокировать"
+                            Style="{StaticResource BtnDanger}"
+                            Click="BtnToggleActive_Click" Visibility="Collapsed"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+    </DockPanel>
+</Page>
