@@ -60,8 +60,8 @@ namespace GruzBormash.Pages
                 NumBox.Text                 = r.RequestNumber;
                 LoadAddrBox.Text            = r.LoadAddress;
                 UnloadAddrBox.Text          = r.UnloadAddress;
-                WeightBox.Text              = r.CargoWeight.ToString("N3");
-                DistBox.Text                = r.Distance?.ToString("N1");
+                WeightBox.Text = NumberHelper.FormatDecimal(r.CargoWeight);
+                DistBox.Text = NumberHelper.FormatDecimal(r.Distance);
                 ReqDatePicker.SelectedDate  = r.RequestDate;
                 ReqDeadline.SelectedDate    = r.RequiredDate;
                 NotesBox.Text               = r.Notes;
@@ -77,6 +77,7 @@ namespace GruzBormash.Pages
                 CargoCombo.SelectedValue    = r.CargoTypeId;
 
                 StatusCombo.SelectedIndex   = (int)r.Status - 1;
+
             }
         }
 
@@ -84,43 +85,47 @@ namespace GruzBormash.Pages
         {
             ErrText.Visibility = Visibility.Collapsed;
 
-            if (string.IsNullOrWhiteSpace(NumBox.Text))         { Err("Введите номер заявки."); return; }
-            if (CpCombo.SelectedItem == null)                   { Err("Выберите контрагента."); return; }
-            if (CargoCombo.SelectedItem == null)                { Err("Выберите номенклатуру груза."); return; }
-            if (!decimal.TryParse(WeightBox.Text.Replace(',','.'),
-                System.Globalization.NumberStyles.Any,
-                System.Globalization.CultureInfo.InvariantCulture, out var weight) || weight <= 0)
-            { Err("Введите корректный вес (число > 0)."); return; }
+            if (string.IsNullOrWhiteSpace(NumBox.Text)) { Err("Введите номер заявки."); return; }
+            if (CpCombo.SelectedItem == null) { Err("Выберите контрагента."); return; }
+            if (CargoCombo.SelectedItem == null) { Err("Выберите номенклатуру груза."); return; }
             if (ReqDatePicker.SelectedDate == null) { Err("Укажите дату заявки."); return; }
 
-            decimal? dist = null;
-            if (!string.IsNullOrWhiteSpace(DistBox.Text))
+
+            var weight = NumberHelper.ParseDecimal(WeightBox.Text);
+            if (!weight.HasValue || weight.Value <= 0)
             {
-                if (!decimal.TryParse(DistBox.Text.Replace(',','.'),
-                    System.Globalization.NumberStyles.Any,
-                    System.Globalization.CultureInfo.InvariantCulture, out var d) || d < 0)
-                { Err("Расстояние должно быть числом >= 0."); return; }
-                dist = d;
+                Err("Введите корректный вес (число > 0).");
+                return;
+            }
+
+            var dist = NumberHelper.ParseDecimal(DistBox.Text);
+            if (dist.HasValue && dist.Value < 0)
+            {
+                Err("Расстояние должно быть числом >= 0.");
+                return;
             }
 
             using (var db = new GruzContext())
             {
                 if (!_editId.HasValue &&
                     db.Requests.Any(r => r.RequestNumber == NumBox.Text.Trim()))
-                { Err("Заявка с таким номером уже существует."); return; }
+                {
+                    Err("Заявка с таким номером уже существует.");
+                    return;
+                }
 
                 if (_editId.HasValue)
                 {
                     var r = db.Requests.Find(_editId.Value);
                     if (r == null) return;
-                    Fill(r, weight, dist);
+                    Fill(r, weight.Value, dist);
                     r.Status = (RequestStatus)(StatusCombo.SelectedIndex + 1);
                     db.SaveChanges();
                 }
                 else
                 {
                     var r = new TransportRequest { CreatedByUserId = Session.CurrentUser.UserId };
-                    Fill(r, weight, dist);
+                    Fill(r, weight.Value, dist);
                     db.Requests.Add(r);
                     db.SaveChanges();
                 }

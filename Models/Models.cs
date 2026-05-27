@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace GruzBormash.Models
 {
-    // ── Роли пользователей ────────────────────────────────────
+
     public enum UserRole
     {
         Диспетчер = 1,
@@ -13,7 +13,6 @@ namespace GruzBormash.Models
         Администратор = 3
     }
 
-    // ── Статусы заявки ────────────────────────────────────────
     public enum RequestStatus
     {
         Новая = 1,
@@ -22,7 +21,6 @@ namespace GruzBormash.Models
         Отменена = 4
     }
 
-    // ── Статусы рейса ─────────────────────────────────────────
     public enum TripStatus
     {
         Запланирован = 1,
@@ -31,11 +29,6 @@ namespace GruzBormash.Models
         Отменён = 4
     }
 
-    // ════════════════════════════════════════════════════════════
-    // СПРАВОЧНИКИ
-    // ════════════════════════════════════════════════════════════
-
-    /// <summary>Пользователь системы</summary>
     public class User
     {
         [Key] public int UserId { get; set; }
@@ -47,17 +40,15 @@ namespace GruzBormash.Models
         public DateTime CreatedAt { get; set; } = DateTime.Now;
     }
 
-    /// <summary>Транспортное средство</summary>
     public class Vehicle
     {
         [Key] public int VehicleId { get; set; }
-        [Required, MaxLength(20)] public string RegNumber { get; set; }   // Рег. номер
-        [Required, MaxLength(100)] public string Brand { get; set; }   // Марка/модель
-        [MaxLength(50)] public string VehicleType { get; set; }   // Тип (грузовик, фура…)
+        [Required, MaxLength(20)] public string RegNumber { get; set; } 
+        [Required, MaxLength(100)] public string Brand { get; set; } 
+        [MaxLength(50)] public string VehicleType { get; set; } 
 
-        // АТРИБУТЫ УДАЛЕНЫ
-        public decimal LoadCapacity { get; set; } // Грузоподъёмность, т
-        public decimal FuelNorm { get; set; }  // Норма топлива, л/100км
+        public decimal LoadCapacity { get; set; } 
+        public decimal FuelNorm { get; set; }  
 
         public bool IsActive { get; set; } = true;
         [MaxLength(300)] public string Notes { get; set; }
@@ -65,7 +56,6 @@ namespace GruzBormash.Models
         public virtual ICollection<Trip> Trips { get; set; }
     }
 
-    /// <summary>Водитель</summary>
     public class Driver
     {
         [Key] public int DriverId { get; set; }
@@ -78,7 +68,7 @@ namespace GruzBormash.Models
         public virtual ICollection<Trip> Trips { get; set; }
     }
 
-    /// <summary>Контрагент (грузополучатель / отправитель)</summary>
+
     public class Counterparty
     {
         [Key] public int CounterpartyId { get; set; }
@@ -86,13 +76,13 @@ namespace GruzBormash.Models
         [MaxLength(300)] public string Address { get; set; }
         [MaxLength(50)] public string INN { get; set; }
         [MaxLength(20)] public string Phone { get; set; }
-        [MaxLength(150)] public string Contact { get; set; } // Контактное лицо
+        [MaxLength(150)] public string Contact { get; set; } 
         public bool IsActive { get; set; } = true;
 
         public virtual ICollection<TransportRequest> Requests { get; set; }
     }
 
-    /// <summary>Номенклатура груза</summary>
+
     public class CargoType
     {
         [Key] public int CargoTypeId { get; set; }
@@ -103,11 +93,6 @@ namespace GruzBormash.Models
         public virtual ICollection<TransportRequest> Requests { get; set; }
     }
 
-    // ════════════════════════════════════════════════════════════
-    // ОПЕРАТИВНЫЙ УЧЁТ
-    // ════════════════════════════════════════════════════════════
-
-    /// <summary>Заявка на перевозку</summary>
     public class TransportRequest
     {
         [Key] public int RequestId { get; set; }
@@ -119,16 +104,15 @@ namespace GruzBormash.Models
         [ForeignKey("CargoType")] public int CargoTypeId { get; set; }
         public virtual CargoType CargoType { get; set; }
 
-        [MaxLength(300)] public string LoadAddress { get; set; }  // Адрес погрузки
-        [MaxLength(300)] public string UnloadAddress { get; set; }  // Адрес выгрузки
+        [MaxLength(300)] public string LoadAddress { get; set; } 
+        [MaxLength(300)] public string UnloadAddress { get; set; } 
 
-        public decimal CargoWeight { get; set; } // Вес груза, т
+        public decimal CargoWeight { get; set; } 
 
-        // АТРИБУТ УДАЛЕН
-        public decimal? Distance { get; set; } // Расстояние, км
+        public decimal? Distance { get; set; } 
 
         public DateTime RequestDate { get; set; } = DateTime.Now;
-        public DateTime? RequiredDate { get; set; }  // Желаемая дата доставки
+        public DateTime? RequiredDate { get; set; }  
 
         public RequestStatus Status { get; set; } = RequestStatus.Новая;
         [MaxLength(500)] public string Notes { get; set; }
@@ -139,7 +123,7 @@ namespace GruzBormash.Models
         public virtual ICollection<Trip> Trips { get; set; }
     }
 
-    /// <summary>Рейс</summary>
+
     public class Trip
     {
         [Key] public int TripId { get; set; }
@@ -157,7 +141,6 @@ namespace GruzBormash.Models
         public DateTime DepartureDate { get; set; }
         public DateTime? ArrivalDate { get; set; }
 
-        // АТРИБУТЫ УДАЛЕНЫ
         public decimal? DistanceFact { get; set; }
         public decimal? FuelFact { get; set; }
         public decimal? TripCost { get; set; }
@@ -171,14 +154,12 @@ namespace GruzBormash.Models
         public virtual ICollection<Waybill> Waybills { get; set; }
     }
 
-    /// <summary>Путевой лист</summary>
     public class Waybill
     {
         [Key] public int WaybillId { get; set; }
 
         [Required, MaxLength(30)] public string WaybillNumber { get; set; }
 
-        // Внешний ключ на Trip
         [Required]
         [ForeignKey("Trip")]
         public int TripId { get; set; }
@@ -188,7 +169,7 @@ namespace GruzBormash.Models
         public DateTime IssueDate { get; set; } = DateTime.Now;
         public DateTime? ReturnDate { get; set; }
 
-        // АТРИБУТЫ УДАЛЕНЫ
+
         public decimal OdometerStart { get; set; }
         public decimal? OdometerEnd { get; set; }
         public decimal FuelIssued { get; set; }

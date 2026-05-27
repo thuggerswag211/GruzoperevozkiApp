@@ -8,6 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("ao_borhimmash.jpg")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("gruzdb.mdf")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("gruzdb_log.ldf")]
 
 

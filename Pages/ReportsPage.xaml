@@ -21,6 +21,12 @@
                         Padding="14,7" Click="BtnGenerate_Click"/>
                 <Button Content="Сбросить" Style="{StaticResource BtnGray}"
                         Padding="10,7" Margin="8,0,0,0" Click="BtnReset_Click"/>
+                <Button Content="📊 Экспорт в Excel" 
+        Style="{StaticResource BtnPrimary}"
+        Background="#2E7D32"
+        Padding="10,5" 
+        Margin="8,0,0,0" 
+        Click="BtnExportExcel_Click"/>
             </WrapPanel>
         </Border>
 
@@ -67,11 +73,9 @@
             </Border>
         </Grid>
 
-        <!-- Вкладки отчётов -->
-        <TabControl DockPanel.Dock="Top" Background="White"
+        <TabControl x:Name="MainTabControl" DockPanel.Dock="Top" Background="White"
                     BorderBrush="#E0E0E0" BorderThickness="1">
 
-            <!-- Отчёт по рейсам -->
             <TabItem Header="Реестр рейсов">
                 <DataGrid x:Name="GridTrips" MaxHeight="340">
                     <DataGrid.Columns>
